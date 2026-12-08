@@ -1,30 +1,34 @@
-
 from datetime import datetime
 
-# Note class
+
 class Note:
-    def __init__(self, title: str, body: str):
+    def __init__(self, title: str, body: str) -> None:
         self.title = title
         self.body = body
         self.created_time = datetime.now()
 
 
-# Store notes
 notes: dict[int, Note] = {}
 
 
-# Add note
-def add_note(note_id: int, note: Note):
+def add_note(note_id: int, note: Note) -> None:
     notes[note_id] = note
 
 
-# List notes
-def list_notes():
-    for note_id, note in notes.items():
-        print(note_id, note.title, note.body, note.created_time)
+def list_notes() -> list[Note]:
+    return list(notes.values())
 
 
-# Delete note
-def delete_note(note_id: int):
+def delete_note(note_id: int) -> None:
     if note_id in notes:
         del notes[note_id]
+
+
+if __name__ == "__main__":
+    add_note(1, Note("Day 1", "Learned Git and GitHub."))
+    add_note(2, Note("Day 2", "Learned Python classes and dict storage."))
+    for note in list_notes():
+        print(note.title, note.body, note.created_time)
+    delete_note(2)
+    for note in list_notes():
+        print(note.title, note.body, note.created_time)
