@@ -20,3 +20,13 @@
 - Learned a coroutine is a function defined with async def, and await waits for it to finish.
 - Learned asyncio.gather runs several coroutines together, and return_exceptions=True returns the error instead of stopping all tasks.
 - Learned asyncio.run(main()) starts the event loop, and it must be under if __name__ == "__main__": so it does not run on import.
+- Experiment: in async_demo.py, 3 users sleep for 1 second each (user 2 raises before sleeping).
+  - With await asyncio.sleep(1): measured Took 1.0s. All three start at 0.0s and finish at 1.0s.
+  - With time.sleep(1): measured Took 3.0s. Each user starts only after the previous one finishes.
+  - Reason: time.sleep blocks the whole event loop, so gather cannot switch to another task. Never call blocking functions inside async def.
+
+## Day 4
+- Learned HTTP is stateless: the server does not remember earlier requests, so every request must carry its own credentials (for example an Authorization header with a token).
+- Learned 401 Unauthorized means "I do not know who you are": the credentials are missing, invalid, or expired. Fix it by logging in again.
+- Learned 403 Forbidden means "I know who you are, but you are not allowed": the user is authenticated but lacks permission. Logging in again does not help.
+- Short version: 401 is an authentication problem, 403 is an authorization problem.
