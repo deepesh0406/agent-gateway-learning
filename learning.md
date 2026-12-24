@@ -30,3 +30,10 @@
 - Learned 401 Unauthorized means "I do not know who you are": the credentials are missing, invalid, or expired. Fix it by logging in again.
 - Learned 403 Forbidden means "I know who you are, but you are not allowed": the user is authenticated but lacks permission. Logging in again does not help.
 - Short version: 401 is an authentication problem, 403 is an authorization problem.
+
+
+## Day 5
+- Learned about fastapi which decides which function runs for which request as it connects the plain python code with the http status codes.
+- A 422 means the input is invalid, like a missing field or wrong data type, so FastAPI stops the request before my function runs.
+- The decorator, like @app.get("/notes"), tells FastAPI to call this function when a request comes to that route.
+- My notes disappear on restart because they are stored only in memory, in a Python dict, and not in a database.
