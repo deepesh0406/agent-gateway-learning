@@ -14,14 +14,14 @@ def get_note(note_id: int):
         raise HTTPException(status_code=404, detail=f"Note {note_id} not found")
     else:
         return {
-    "id": note_id,
-    "title": notes[note_id]["title"],
-    "content": notes[note_id]["content"],
-}
+            "id": note_id,
+            "title": notes[note_id]["title"],
+            "content": notes[note_id]["content"],
+        }
 
 @app.get("/notes")
 def full_list_notes():
-    return {"notes": notes}
+    return {"notes": [{"id": note_id, "title": note["title"], "content": note["content"]} for note_id, note in notes.items()]}
 
 
 next_id = 3
