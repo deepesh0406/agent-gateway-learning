@@ -62,7 +62,6 @@ Press Ctrl+C in the terminal to stop the API. The address http://127.0.0.1:8000/
 
 Current limits:
 
-- Only `title` is saved. `content` is required but not stored yet.
 - Notes live in memory, so a restart brings back the two starting notes.
 - There is no login or permission check yet.
 
