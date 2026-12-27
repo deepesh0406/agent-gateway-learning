@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8001:8000"
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: notes
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
