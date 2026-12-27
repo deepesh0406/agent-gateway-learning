@@ -37,3 +37,9 @@
 - A 422 means the input is invalid, like a missing field or wrong data type, so FastAPI stops the request before my function runs.
 - The decorator, like @app.get("/notes"), tells FastAPI to call this function when a request comes to that route.
 - My notes disappear on restart because they are stored only in memory, in a Python dict, and not in a database.
+
+## Day 6
+- Learned the difference between a Docker container and an image. So, docker image is the executable application artifact while docker container is the ruuning copy made from that image and actally starts the application.
+- Volume is a storage kept outside the container so that the data can't be lost. So, if we delete the container then also we have our data saved as data is saved in pgdata volume
+- API needs to use db because API would look for postgres inside its own container and it isn't there. Each container has it's own localhost and compose turns that name into right address.
+- so while connecting the port on laptop to the one on container i found that port 8000 was being already used by some other container so i switched from port 8000 to port 8001 to connect with the container.
