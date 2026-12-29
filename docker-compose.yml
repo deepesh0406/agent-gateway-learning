@@ -3,6 +3,11 @@ services:
     build: .
     ports:
       - "8001:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://notes:${POSTGRES_PASSWORD}@db:5432/notes
+    depends_on:
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:18
@@ -12,6 +17,10 @@ services:
       POSTGRES_DB: notes
     volumes:
       - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U notes -d notes"] #pg_isready is a small tool that comes with Postgres and answers "ready" or "not ready".
+      interval: 5s
+      retries: 10
 
 volumes:
   pgdata:

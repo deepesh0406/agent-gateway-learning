@@ -43,3 +43,11 @@
 - Volume is a storage kept outside the container so that the data can't be lost. So, if we delete the container then also we have our data saved as data is saved in pgdata volume
 - API needs to use db because API would look for postgres inside its own container and it isn't there. Each container has it's own localhost and compose turns that name into right address.
 - so while connecting the port on laptop to the one on container i found that port 8000 was being already used by some other container so i switched from port 8000 to port 8001 to connect with the container.
+
+## Day 7
+- Replaced the in-memory dictionary with a Postgres table using SQLAlchemy, so my notes survive a restart.
+- The engine connects to the database using DATABASE_URL, the model (class Note) describes the table, and a session is one short conversation with the database.
+- commit makes the changes permanent. Without it, the change is undone when the session closes. Reading does not need a commit.
+- Bug I fixed: my password had an @ in it, which broke the database URL, so the API looked for a host called "xxx@db". I changed the password to only letters and numbers.
+- The API crashed if it started before Postgres was ready. I added a healthcheck to db and depends_on to api, so the API waits.
+- Tested it with docker compose down and then up: my notes were still there because they are stored in the pgdata volume, not in the container.
